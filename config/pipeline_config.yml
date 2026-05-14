@@ -1,0 +1,93 @@
+# =============================================
+# Pipeline Configuration
+# =============================================
+# Defines scheduling, batch sizes, and 
+# processing parameters for the data pipeline.
+# =============================================
+
+pipeline:
+  name: "Customer Spending Batch Processing Pipeline"
+  version: "1.0.0"
+  description: "Batch processing data architecture for ML application"
+
+# Data Source Configuration
+data_source:
+  file: "customer_spending_1M_2018_2025.csv"
+  format: "csv"
+  total_records: 1000001
+  date_range:
+    start: "2018-01-01"
+    end: "2025-12-31"
+
+# Ingestion Schedule
+ingestion:
+  frequency: "monthly"
+  batch_size: 10000
+  kafka_topic: "customer_spending_raw"
+  partitions: 3
+  retry_attempts: 3
+  retry_delay_seconds: 5
+
+# Processing Schedule
+processing:
+  frequency: "quarterly"
+  spark_executor_memory: "2g"
+  spark_driver_memory: "2g"
+  
+  # Data Cleaning Rules
+  cleaning:
+    handle_missing_values: true
+    remove_duplicates: true
+    standardize_formats: true
+    
+  # Feature Engineering
+  features:
+    - year
+    - quarter
+    - month
+    - day_of_week
+    - age_group
+    - spending_category
+
+# Aggregation Configuration
+aggregation:
+  frequency: "quarterly"
+  group_by:
+    - State_names
+    - Segment
+    - Payment_method
+    - Gender
+    - age_group
+  metrics:
+    - total_spend
+    - avg_spend
+    - transaction_count
+    - min_spend
+    - max_spend
+
+# Delivery Configuration
+delivery:
+  output_formats:
+    - parquet
+    - csv
+  output_path: "/output"
+  include_quality_report: true
+  include_metadata: true
+
+# System Qualities
+reliability:
+  kafka_acks: "all"
+  hdfs_replication: 1
+  spark_checkpointing: true
+
+scalability:
+  kafka_partitions: 3
+  spark_workers: 1
+  spark_worker_cores: 2
+  spark_worker_memory: "2G"
+
+governance:
+  logging_enabled: true
+  data_validation: true
+  audit_trail: true
+  log_level: "INFO"
