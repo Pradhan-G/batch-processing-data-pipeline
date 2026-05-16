@@ -227,10 +227,6 @@ docker compose down
 docker compose down -v
 ```
 
-## Author
-
-Student69775
-
 ## License
 
 This project is for educational purposes as part of the IU University examination.
