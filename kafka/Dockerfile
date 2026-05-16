@@ -7,7 +7,7 @@
 # ===========================================================
 FROM python:3.11-slim
 
-LABEL maintainer="Student69775"
+LABEL maintainer="Pradhan-G"
 LABEL description="Kafka ingestion microservice for batch processing pipeline"
 
 WORKDIR /app

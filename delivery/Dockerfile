@@ -6,7 +6,7 @@
 # ===========================================================
 FROM python:3.11-slim
 
-LABEL maintainer="Student69775"
+LABEL maintainer="Pradhan-G"
 LABEL description="Data delivery microservice for ML-ready output"
 
 WORKDIR /app

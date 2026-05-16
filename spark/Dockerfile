@@ -6,7 +6,7 @@
 # ===========================================================
 FROM bitnamilegacy/spark:3.5.0
 
-LABEL maintainer="Student69775"
+LABEL maintainer="Pradhan-G"
 LABEL description="Spark batch processing microservice for data pipeline"
 
 USER root
